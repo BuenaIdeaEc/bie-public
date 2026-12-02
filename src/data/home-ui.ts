@@ -76,7 +76,7 @@ export const UI: Record<string, { es: any; en: any }> = {
   res1:{es:'Experiencias gastronómicas en Cuenca. Le hicimos su marca, su página web, su Instagram y su sistema.',en:'Culinary experiences in Cuenca. We made their brand, website, Instagram and system.'},
   res2:{es:'Moda en vivo por TikTok. Le hicimos su sistema: inventario, ventas y entregas en un solo lugar. Hoy atiende mejor, con menos errores y reportes claros.',en:'Live fashion on TikTok. We made their system: inventory, sales and deliveries in one place. Today they serve customers better, with fewer errors and clear reports.'},
   res3:{es:'Dirigimos su evento Escuela de Heridas Guayaquil en marca y tecnología: identidad, página web, material impreso y certificados automáticos.',en:'We directed his Escuela de Heridas Guayaquil event in brand and technology: identity, website, printed material and automatic certificates.'},
-  ft_ruc:{es:'RUC 0993404878001 · Ecuador · 100 % digital',en:'Tax ID 0993404878001 · Ecuador · 100% digital'},
+  ft_ruc:{es:'Marca de BUENA IDEA ECUADOR BIEEC S.A.S. · RUC 0993404878001 · Av 3 y Mz 0928, Guayaquil, Guayas, Ecuador · +593 98 825 3030',en:'Brand of BUENA IDEA ECUADOR BIEEC S.A.S. · Tax ID (RUC) 0993404878001 · Av 3 y Mz 0928, Guayaquil, Guayas, Ecuador · +593 98 825 3030'},
   ft_lopdp:{es:'Protección de datos (LOPDP)',en:'Data protection (LOPDP)'},
   top_soon:{es:'Página completa muy pronto',en:'Full page coming soon'},
   feed_label:{es:'Lo último en nuestras redes',en:'Latest from our channels'},

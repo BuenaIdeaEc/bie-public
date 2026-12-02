@@ -5,6 +5,7 @@
 import '../styles/site.css';
 const SITE = 'https://businessintelligence.solutions';
 const WA = 'https://wa.me/593988253030?text=' + encodeURIComponent('Hola, tengo una pregunta sobre el tratamiento de mis datos en el sitio de BIE.\n\n— Origen: web/privacidad/es');
+const WA_DEL = 'https://wa.me/593988253030?text=' + encodeURIComponent('Quiero eliminar mis datos. Mi nombre es: \n\n— Origen: web/privacidad/eliminar');
 ---
 <!doctype html>
 <html lang="es">
@@ -39,9 +40,12 @@ main.legal .back{display:inline-block;margin-top:50px;font-family:var(--mono);fo
 <main class="legal">
   <span class="eyebrow">BIE — Business Intelligence Enhancer</span>
   <h1>Aviso de privacidad</h1>
-  <p class="updated">Última actualización: 12 de septiembre de 2026 · Aplica a businessintelligence.solutions</p>
+  <p class="updated">Última actualización: 1 de diciembre de 2026 · Aplica a businessintelligence.solutions</p>
 
   <p>Este aviso explica, en lenguaje simple, qué información recopila este sitio, para qué la usamos, dónde vive y qué puedes hacer si quieres corregirla o eliminarla. Describe el tratamiento real que hace la página — no un texto genérico copiado de otro sitio.</p>
+
+  <h2>Quién es el responsable</h2>
+  <p>El responsable del tratamiento de los datos de este sitio es <strong>BUENA IDEA ECUADOR BIEEC S.A.S.</strong> (RUC 0993404878001), que opera bajo la marca BIE — Business Intelligence Enhancer. Domicilio: Av 3 y Mz 0928, Guayaquil, Guayas, Ecuador. Contacto: <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp +593 98 825 3030</a>.</p>
 
   <h2>Qué información recopilamos</h2>
   <p>Cuando escribes en el formulario de contacto o en el asistente de WhatsApp del sitio, guardamos lo que tú mismo ingresas: nombre, teléfono, empresa, qué necesitas y tu mensaje. No pedimos ni almacenamos contraseñas, datos financieros ni información sensible.</p>
@@ -63,6 +67,9 @@ main.legal .back{display:inline-block;margin-top:50px;font-family:var(--mono);fo
 
   <h2>Tus derechos</h2>
   <p>De acuerdo con la Ley Orgánica de Protección de Datos Personales (LOPDP) de Ecuador, puedes pedirnos en cualquier momento: saber qué datos tuyos tenemos, corregirlos si están mal, o eliminarlos. Para ejercer cualquiera de estos derechos, escríbenos por <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a> indicando tu nombre o teléfono de contacto; te confirmamos por el mismo medio.</p>
+
+  <h2>Cómo pedir la eliminación de tus datos</h2>
+  <p>Para que borremos tus datos, escríbenos por <a href={WA_DEL} target="_blank" rel="noopener noreferrer">WhatsApp</a> con el mensaje «Quiero eliminar mis datos» e indica tu nombre y el teléfono con el que nos escribiste. Verificamos que seas tú, eliminamos tus datos de contacto de nuestra base y te confirmamos por el mismo medio. Estas instrucciones aplican también a los datos que lleguen a BIE a través de aplicaciones o integraciones de WhatsApp operadas por BIE.</p>
 
   <h2>Menores de edad</h2>
   <p>Este sitio está dirigido a empresas y profesionales. No recopilamos intencionalmente datos de menores de edad.</p>
