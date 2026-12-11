@@ -4,8 +4,8 @@
 
 export const PRECIOS_WEB = {
   moneda: 'USD',
-  creacionRegular: 350, // EGO 27/11: la web pasa de 150 a 350 + 25/mes
-  mesRegular: 25,
+  creacionRegular: 149, // EGO 10/12/2026: la web de entrada queda en USD 149 de creación + USD 18/mes
+  mesRegular: 18,
   creacionPromo: 90,
   mesPromo: 18,
   /** Inclusive. Después del 31/12/2026 (America/Guayaquil) la promo se oculta sola. */
