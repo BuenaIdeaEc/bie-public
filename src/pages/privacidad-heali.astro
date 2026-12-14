@@ -1,0 +1,79 @@
+---
+// Heali (BIE): página legal para la revisión de la app «BIE Enhancer» en Meta. Texto aprobado por EGO (Drive, 14-12-2026).
+import '../styles/site.css';
+const SITE = 'https://businessintelligence.solutions';
+---
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Política de privacidad – Heali (BIE)</title>
+<meta name="description" content="Qué datos trata Heali, el asistente de recepción de BIE para clínicas, para qué los usa y cómo pedir su eliminación.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href={`${SITE}/privacidad-heali/`}>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style is:global>
+main.legal{max-width:760px;margin:0 auto;padding:min(9vh,80px) min(6vw,32px) 100px}
+main.legal .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:flex;align-items:center;gap:10px}
+main.legal .eyebrow::before{content:'';width:22px;height:1px;background:var(--accent)}
+main.legal h1{font-size:clamp(28px,4vw,44px);font-weight:400;letter-spacing:-.02em;line-height:1.1;margin-top:18px}
+main.legal .updated{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--text3);margin-top:14px}
+main.legal h2{font-size:clamp(19px,2.2vw,24px);font-weight:400;letter-spacing:-.01em;margin-top:44px;margin-bottom:14px;color:var(--bone)}
+main.legal p,main.legal li{font-size:15px;line-height:1.7;color:var(--text2)}
+main.legal p{margin-top:12px}
+main.legal ul{margin-top:12px;padding-left:20px}
+main.legal li{margin-top:8px}
+main.legal a{color:var(--bone);border-bottom:1px solid var(--border)}
+main.legal a:hover{border-color:var(--accent)}
+main.legal .callout{margin-top:44px;border:1px solid var(--border);padding:20px 22px;background:var(--surface)}
+main.legal .callout p{color:var(--text2)}
+main.legal .back{display:inline-block;margin-top:50px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--text3)}
+@media(max-width:600px){main.legal{padding:14vh 22px 60px}}
+</style>
+</head>
+<body>
+<main class="legal">
+  <span class="eyebrow">BIE · Heali</span>
+  <h1>Política de privacidad – Heali (BIE)</h1>
+  <p class="updated">Última actualización: 14 de diciembre de 2026</p>
+
+  <p>BUENA IDEA ECUADOR BIEEC SAS («BIE») desarrolla Heali, un asistente de recepción que responde por WhatsApp y por chat web en nombre de clínicas que usan Clinic OS. Esta política explica qué datos trata Heali y para qué.</p>
+
+  <h2>Qué datos tratamos</h2>
+  <ul>
+    <li>El número de WhatsApp y el nombre de perfil de quien escribe.</li>
+    <li>El texto de los mensajes que la persona envía a la clínica.</li>
+    <li>Los datos que la persona da para agendar una cita: nombres, cédula, fecha de nacimiento, teléfono, correo, ciudad y dirección.</li>
+  </ul>
+
+  <h2>Para qué los usamos</h2>
+  <ul>
+    <li>Responder consultas sobre la clínica, sus horarios y sus precios.</li>
+    <li>Agendar, consultar o pedir el cambio de una cita en el sistema de la clínica.</li>
+    <li>Avisar al equipo de la clínica cuando la persona pide hablar con alguien o describe una urgencia.</li>
+  </ul>
+  <p>No vendemos datos ni los usamos para publicidad.</p>
+
+  <h2>Con quién se comparten</h2>
+  <ul>
+    <li>La clínica que atiende a la persona, dueña de la información.</li>
+    <li>Proveedores que hacen posible el servicio: Meta (WhatsApp), Netlify y Supabase (alojamiento y base de datos) y Anthropic (modelo de lenguaje que redacta las respuestas). Cada uno trata los datos solo para prestar su servicio.</li>
+  </ul>
+
+  <h2>Cuánto tiempo los guardamos</h2>
+  <ul>
+    <li>La conversación con Heali se borra a las 12 horas sin mensajes nuevos.</li>
+    <li>Los datos de citas quedan en la ficha de la clínica según sus políticas y la ley ecuatoriana.</li>
+  </ul>
+
+  <h2>Sus derechos</h2>
+  <p>Puede pedir acceso, corrección o eliminación de sus datos escribiendo a <a href="mailto:ceo@businessintelligence.solutions">ceo@businessintelligence.solutions</a> o siguiendo las instrucciones de la <a href="/eliminacion-datos-heali/">página de eliminación de datos</a>.</p>
+
+  <h2>Contacto</h2>
+  <p>BUENA IDEA ECUADOR BIEEC SAS · Guayaquil, Ecuador · <a href="mailto:ceo@businessintelligence.solutions">ceo@businessintelligence.solutions</a></p>
+
+  <a class="back" href="/">← Volver al inicio</a>
+</main>
+</body>
+</html>
