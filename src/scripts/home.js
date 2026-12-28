@@ -11,7 +11,7 @@ function RAF(cb){
 
 // ═══ i18n ═══
 let lang = 'es';
-const WA_NUM = '593988253030';
+const WA_NUM = '593978748804';
 
 const UI = Object.assign({}, window.__UI, {
   m_buy_wa:{es:n=>`Hola, quiero contratar "${n}" para mi empresa. ¿Cómo empezamos?`,en:n=>`Hi, I want to hire "${n}" for my company. How do we start?`},

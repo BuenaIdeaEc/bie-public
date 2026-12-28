@@ -29,7 +29,7 @@ const prev = ci > 0 ? byteSlug(CHAIN[ci - 1]) : null;
 const nextP = ci >= 0 && ci < CHAIN.length - 1 ? byteSlug(CHAIN[ci + 1]) : null;
 const chainHref = (s: string) => `/productos/${s}/?src=cadena-${p.slug}`;
 const url = `${SITE}/productos/${p.slug}/`;
-const WA = '593988253030';
+const WA = '593978748804';
 const wa = (m: string) => `https://wa.me/${WA}?text=${encodeURIComponent(m)}`;
 
 // Diccionario bilingüe para el toggle cliente; el HTML se renderiza en español (SEO).
@@ -67,7 +67,7 @@ const T: Record<string, { es: string; en: string }> = {
   band_btn: { es: 'Quiero esto', en: 'I want this' },
   waw_name: { es: 'Equipo BIE', en: 'BIE Team' }, waw_status: { es: 'En línea · responde en minutos', en: 'Online · replies in minutes' },
   waw_bubble: { es: 'Hola. <b>¿En cuál de estos momentos está tu empresa?</b> Elige y seguimos por WhatsApp:', en: 'Hi. <b>Which of these moments is your company in?</b> Pick one and we continue on WhatsApp:' },
-  waw_foot: { es: 'CONVERSACIÓN DIRECTA · 098 825 3030', en: 'DIRECT CONVERSATION · 098 825 3030' },
+  waw_foot: { es: 'CONVERSACIÓN DIRECTA · 097 874 8804', en: 'DIRECT CONVERSATION · 097 874 8804' },
 };
 p.pains.forEach((x, i) => { T[`pain${i}_t`] = x.title; T[`pain${i}_b`] = x.body; });
 p.deliverables.forEach((x, i) => { T[`del${i}`] = x; });
@@ -113,7 +113,7 @@ const strip = (h: string) => h.replace(/<[^>]+>/g, '');
 const ld = [
   { '@context': 'https://schema.org', '@type': 'Service', name: p.name.es, serviceType: p.name.es, description: p.seoDescription.es, url,
     image: `${SITE}/images/og/${p.slug}.jpg`,
-    provider: { '@type': 'ProfessionalService', name: 'BIE — Business Intelligence Enhancer', alternateName: 'BIE', url: SITE, telephone: '+593988253030',
+    provider: { '@type': 'ProfessionalService', name: 'BIE — Business Intelligence Enhancer', alternateName: 'BIE', url: SITE, telephone: '+593978748804',
       image: `${SITE}/icons/logo.svg`, priceRange: '$$',
       address: { '@type': 'PostalAddress', addressCountry: 'EC', addressLocality: 'Guayaquil' } },
     areaServed: { '@type': 'Country', name: 'Ecuador' }, availableLanguage: ['es', 'en'] },
