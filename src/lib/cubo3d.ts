@@ -232,6 +232,15 @@ function frame(now: number) {
   document.body.classList.toggle('cubo-intro', p < 0.84);
   const li = p < 0.22 ? 0 : p < 0.80 ? 1 : 2;
   if (li !== lastLine) { lines.forEach((l, i) => l.classList.toggle('on', i === li)); lastLine = li; }
+  // el cuadro guía necesita saber dónde está la cara del cubo y qué pieza se está acomodando
+  {
+    const q = canvas.getBoundingClientRect(), at = (v: THREE.Vector3) => { v.project(camera); return [q.left + (v.x * 0.5 + 0.5) * q.width, q.top + (-v.y * 0.5 + 0.5) * q.height]; };
+    group.updateMatrixWorld();
+    const c = at(group.localToWorld(new THREE.Vector3(0, 0, 1.5))), a = at(group.localToWorld(new THREE.Vector3(0, 1.5, 1.5))), b = at(group.localToWorld(new THREE.Vector3(0, -1.5, 1.5)));
+    let i = pieces.findIndex((x) => p < x.t1); if (i < 0) i = pieces.length - 1;
+    const m = at(pieces[i].mesh.getWorldPosition(new THREE.Vector3()));
+    Object.assign(window, { __cubo: { p, x: c[0], y: c[1], s: Math.abs(b[1] - a[1]), px: m[0], py: m[1], i } });
+  }
   renderer.render(scene, camera);
   if (!drawn) { drawn = true; canvas.style.opacity = '1'; document.getElementById('cubo-poster')?.classList.add('off'); }
 }

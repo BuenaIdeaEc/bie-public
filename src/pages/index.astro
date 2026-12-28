@@ -6,6 +6,8 @@ import A01Esencial from '../components/ui/A01Esencial.astro';
 import { ESTE_MES, PRECIOS_WEB, formatearDinero, formatFechaCorta, promoVigente } from '../data/este-mes';
 import CuboHero from '../components/interactive/CuboHero.astro';
 import homeJs from '../scripts/home.js?url';
+import cuadroJs from '../scripts/cuadro.js?url';
+import cuadroCss from '../styles/cuadro.css?raw';
 import { TASTING_ALT } from '../data/tasting-alt';
 import { TESTIMONIOS, REDES } from '../data/testimonios';
 const UI_STATIC = Object.fromEntries(Object.entries(UI).filter(([, v]) => typeof v.es !== 'function'));
@@ -1902,6 +1904,8 @@ html body .ty-marca .ty-m3{text-transform:none;background:var(--ty-accent,#E5393
 
 </head>
 <body class="cubo-intro">
+<!-- el cuadro guía: va después de todos los estilos del <head> para mandar sobre ellos -->
+<style is:inline set:html={cuadroCss}></style>
 <canvas id="campo" aria-hidden="true"></canvas>
 <div id="lvh" aria-hidden="true"></div>
 <div id="progress"></div>
@@ -2441,6 +2445,7 @@ html body .ty-marca .ty-m3{text-transform:none;background:var(--ty-accent,#E5393
 <script is:inline define:vars={{ UI: UI_STATIC }}>window.__UI = UI;</script>
 <script is:inline define:vars={{ TASTING_ALT }}>window.__TASTING_ALT = TASTING_ALT;</script>
 <script is:inline defer src={homeJs}></script>
+<script is:inline defer src={cuadroJs}></script>
 
 <script src="/track.js" defer></script>
 
