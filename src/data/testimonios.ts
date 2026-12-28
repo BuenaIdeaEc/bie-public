@@ -1,20 +1,25 @@
-// Comentarios de clientes.
-// `frase` se publica solo con autorización del cliente. Óscar, Paola (Tasting) y Luway autorizaron a BIE a redactar
-// el comentario en su nombre; consentimiento reportado por EGO el 2026-10-21 (AGENDA BIE-20261009-003).
-export interface Testimonio { negocio: string; sector: string; persona?: string; frase?: string; borrador?: string; url?: string }
+// Reseñas que los clientes dejaron en la ficha de Google de BIE.
+// Se copian tal cual (nombre, palabras y ortografía). Nada redactado por BIE.
+// `url` solo si la reseña abre en Google para cualquiera, sin iniciar sesión; si no, se publica sin enlace.
+// `negocio` es la web del cliente (opcional).
+export interface Resena { nombre: string; sector: string; negocio?: { nombre: string; url: string }; estrellas: number; texto: string; url?: string }
 
-export const TESTIMONIOS: Testimonio[] = [
+export const RESENAS: Resena[] = [
   {
-    persona: 'Óscar Caicho', negocio: 'Óscar Caicho', sector: 'Conferencias y clínica',
-    frase: 'Antes de cada charla tenía diez cosas en la cabeza; era un proceso amplio y cansado. Ahora abro la app, está todo en orden, y yo me concentro en lo mío: hablar y educar.',
+    // octubre de 2026; comprobada en público el 2026-12-28
+    nombre: 'OSCAR CAICHO', sector: 'Conferencias y clínica', estrellas: 5,
+    texto: 'Comprometido en trabajar con calidad y calidez!! Siempre basada cada acción en la mejor evidencia científica disponible',
+    url: 'https://maps.app.goo.gl/pM343LyK2EFTKVnj6',
   },
   {
-    persona: 'Paola', negocio: 'Tasting Ecuador', sector: 'Experiencias gastronómicas · Cuenca', url: 'https://tasting-ecuador.com',
-    frase: 'Empezamos con meal preps y hoy tenemos marca, sistema y contenido que se entienden entre sí. No fue un diseño: fue ordenar el negocio.',
+    // octubre de 2026; Google no la muestra en público (2026-12-28): sin enlace
+    nombre: 'Pao González Obando', negocio: { nombre: 'Tasting Ecuador', url: 'https://tasting-ecuador.com' }, sector: 'Experiencias gastronómicas · Cuenca', estrellas: 5,
+    texto: 'Podría decir toda una lista de lo que me ha ayudado BIE en mi negocio, pero lo resumo así: me ha agilizado mucho trabajo por ende ahorro tiempo, diseña y se encarga de mis redes y comunicación así que ahorro dinero, siempre están atentos a mi requerimientos y hasta me crearon un sistema personalizado para mí negocio! Así que lo super recomiendo.',
   },
   {
-    negocio: 'Luway', sector: 'Moda en vivo · TikTok y WhatsApp',
-    frase: 'En los lives todo pasa rapidísimo: tallas, pedidos, entregas. Antes se nos escapaban cosas y nos dolía. Ahora Luway OS lo lleva todo y nosotras nos dedicamos a vender y a cuidar a nuestras clientas.',
+    // octubre de 2026; Google no la muestra en público (2026-12-28): sin enlace
+    nombre: 'lourdes galindo', sector: 'Luway · Moda en vivo', estrellas: 5,
+    texto: 'Como CEO de Luway, trabajar con BIE nos ha proporcionado herramientas de avanzada que nos permite agilizar inventarios, cobros, estadísticas, contabilidad y demás soportes que facilitan y mejoran resultados',
   },
 ];
 

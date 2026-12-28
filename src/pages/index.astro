@@ -9,7 +9,8 @@ import homeJs from '../scripts/home.js?url';
 import cuadroJs from '../scripts/cuadro.js?url';
 import cuadroCss from '../styles/cuadro.css?raw';
 import { TASTING_ALT } from '../data/tasting-alt';
-import { TESTIMONIOS, REDES } from '../data/testimonios';
+import { RESENAS, REDES } from '../data/testimonios';
+import { HERRAMIENTAS } from '../data/herramientas';
 const UI_STATIC = Object.fromEntries(Object.entries(UI).filter(([, v]) => typeof v.es !== 'function'));
 const es = (k: string) => UI[k].es as string;
 // Destinos de WhatsApp renderizados en servidor (H04 de la auditoría 2026-09-11: sin esto,
@@ -1459,7 +1460,7 @@ html body .btn-primary,html body .form-submit,html body .sim-cta,html body .nav-
 html body .sb-in b{letter-spacing:0}
 @media (min-width:861px){html body #hero.cubo h1.cubo-h{max-width:13ch}}
 /* comentarios: uno a la vez */
-html body #voces{height:236vh;padding:0;overflow:visible;position:relative}
+html body #voces{height:calc(100vh + var(--n,3)*45.4vh);padding:0;overflow:visible;position:relative}
 .voces-sticky{position:sticky;top:0;height:100vh;height:100dvh;display:flex;align-items:center;overflow:hidden}
 .voces-sticky .section-inner{width:100%}
 html body #voces .section-h2{font-size:clamp(26px,3vw,44px);max-width:none}
@@ -1468,7 +1469,39 @@ html body #voces .voces-grid{display:grid;margin-top:clamp(26px,4vh,48px)}
 html body #voces .voz,html body #voces .voz.con-frase{grid-area:1/1;display:flex;flex-direction:column;gap:18px;padding:0;border:0;opacity:0;transform:translateY(26px);transition:opacity .5s ease,transform .7s var(--ease);pointer-events:none}
 html body #voces .voz.on{opacity:1;transform:none;pointer-events:auto}
 html body #voces .voz-q{font-size:clamp(25px,3.3vw,48px);line-height:1.18;max-width:30ch;font-weight:500}
+html body #voces .voz-larga .voz-q{font-size:clamp(20px,2.15vw,32px);line-height:1.3;max-width:46ch}
 html body #voces .voz-who{order:0}
+html body #voces .voz-stars{color:var(--text);font-size:clamp(17px,1.5vw,22px);line-height:1;letter-spacing:.12em}
+html body #voces .voz-link{align-self:flex-start;display:inline-flex;align-items:center;gap:28px;margin-top:20px;padding:9px 0;font-size:16px;color:var(--text);text-decoration:none}
+html body #voces .voz-link span{border-bottom:1px solid currentColor;padding-bottom:3px}
+html body #voces .voz-g{width:30px;height:30px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+html body #voces .voz.on .voz-g{animation:voz-g .8s .35s cubic-bezier(.3,1.7,.5,1) both}
+html body #voces .voz-link:hover .voz-g{transform:scale(1.16)}
+@keyframes voz-g{0%{opacity:0;scale:.2}60%{opacity:1}100%{opacity:1;scale:1}}
+/* herramientas: cubos negros que corren y, al bajar, giran al color fuerte de cada marca */
+html body #herramientas{padding:clamp(70px,11vh,130px) 0;overflow:hidden}
+.hr-clip{overflow:hidden;margin-top:clamp(28px,5vh,52px)}
+.hr-track{--s:clamp(122px,12.6vw,186px);--g:clamp(10px,1vw,16px);display:flex;width:max-content;margin:0;padding:0;list-style:none;will-change:transform}
+.hr-c{flex:none;width:var(--s);height:var(--s);margin-right:var(--g);perspective:900px;-webkit-tap-highlight-color:transparent}
+.hr-k{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transform:translateZ(calc(var(--s)/-2));transition:transform .75s cubic-bezier(.6,0,.15,1)}
+.hr-c.on .hr-k{transform:translateZ(calc(var(--s)/-2)) rotateY(-90deg)}
+.hr-a,.hr-b{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.hr-a{background:#080808;color:#fff;transform:translateZ(calc(var(--s)/2))}
+.hr-b{gap:calc(var(--s)*.17);background:#fff;color:#080808;transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.hr-n{font-weight:600;font-size:clamp(16px,1.5vw,21px);line-height:1.1;letter-spacing:-.025em}
+.hr-w{color:#fff}.hr-bn{box-shadow:inset 0 0 0 1px rgba(8,8,8,.14)}
+.hr-b .hr-n{font-weight:700;font-size:clamp(22px,2.15vw,32px);line-height:1}
+.hr-m{font-weight:700;font-size:clamp(15px,1.3vw,19px);line-height:1.05;letter-spacing:-.02em}
+.hr-b img{display:block;height:auto}
+.hr-u{font-size:clamp(12px,.95vw,13.5px);line-height:1.25;color:#b9b9b9}
+.hr-pie{display:flex;align-items:center;gap:10px 28px;flex-wrap:wrap;margin-top:clamp(20px,3.4vh,34px)}
+.hr-pie p{margin:0;font-size:13.5px;color:var(--text2)}
+.hr-pausa{background:none;border:0;padding:12px 0;font:500 15px/1 var(--font);color:var(--text);text-decoration:underline;text-underline-offset:5px;cursor:pointer;min-width:52px;text-align:left}
+@media (prefers-reduced-motion: reduce){
+  html body #voces .voz.on .voz-g{animation:none}
+  .hr-track{width:auto;max-width:1150px;margin:0 auto;box-sizing:border-box;flex-wrap:wrap;gap:var(--g);padding:0 clamp(22px,4vw,44px)}.hr-c{margin:0}.hr-c[aria-hidden=true],.hr-pausa{display:none}
+  .hr-k{transition:none}
+}
 .voces-bar{margin-top:clamp(24px,4vh,44px)}
 @media (max-width:860px){
   html body .section-h2,html body .kin-h2{font-size:clamp(33px,9.2vw,44px)}
@@ -1476,8 +1509,9 @@ html body #voces .voz-who{order:0}
   html body #hero.cubo h1.cubo-h{font-size:clamp(29px,8vw,36px);max-width:none}
   html body #voces .section-h2{font-size:26px}
   html body #voces .voz-q{font-size:clamp(23px,6.2vw,28px);line-height:1.22}
+  html body #voces .voz-larga .voz-q{font-size:clamp(18px,4.9vw,21px);line-height:1.34}
   html body .gx-names button{font-size:22px}
-  html body #voces{height:250vh}
+  html body #voces{height:calc(100vh + var(--n,3)*50vh)}
 }
 @media (prefers-reduced-motion: reduce){
   html body #voces{height:auto;padding:80px 0}
@@ -2225,25 +2259,50 @@ html body .ty-marca .ty-m3{text-transform:none;background:var(--ty-accent,#E5393
   </div>
 </section>
 
-<!-- COMENTARIOS DE CLIENTES (frases solo cuando el cliente las dio; nunca inventadas) -->
-<section id="voces">
+<!-- RESEÑAS DE CLIENTES: copiadas tal cual de Google; con enlace si allí se ven en público -->
+<section id="voces" style={`--n:${RESENAS.length}`}>
   <div class="voces-sticky"><div class="section-inner">
     <div class="reveal voces-head" id="voces-head">
-      <p class="section-label">Comentarios</p>
+      <p class="section-label">Reseñas</p>
       <h2 class="section-h2">Lo que dicen <span class="serif">nuestros clientes.</span></h2>
     </div>
     <div class="voces-grid reveal d2">
-      {TESTIMONIOS.map((t, i) => (
-        <article class={'voz' + (t.frase ? ' con-frase' : '')}>
-          {t.frase && <blockquote class="voz-q">{t.frase}</blockquote>}
+      {RESENAS.map((r) => (
+        <article class={'voz con-frase' + (r.texto.length > 200 ? ' voz-larga' : '')}>
+          <p class="voz-stars" role="img" aria-label={`${r.estrellas} de 5 estrellas`}>{'★'.repeat(r.estrellas)}</p>
+          <blockquote class="voz-q" cite={r.url}>{r.texto}</blockquote>
           <div class="voz-who">
-            <b class="voz-name">{t.persona || t.negocio}</b>
-            <span class="voz-biz">{t.persona && t.persona !== t.negocio && (t.url ? <a href={t.url} target="_blank" rel="noopener">{t.negocio}</a> : t.negocio)}{t.persona && t.persona !== t.negocio ? ' · ' : ''}{t.sector}</span>
+            <b class="voz-name">{r.nombre}</b>
+            <span class="voz-biz">{r.negocio && <><a href={r.negocio.url} target="_blank" rel="noopener">{r.negocio.nombre}</a> · </>}{r.sector}</span>
+            {r.url && <a class="voz-link" href={r.url} target="_blank" rel="noopener"><img class="voz-g" src="/images/herramientas/google-g.svg" width="30" height="30" alt="" /><span>Ver su reseña en Google ↗</span></a>}
           </div>
         </article>
       ))}
     </div>
-    <div class="gx-bar voces-bar" aria-hidden="true"><i id="voces-bar"></i></div>
+    {RESENAS.length > 1 && <div class="gx-bar voces-bar" aria-hidden="true"><i id="voces-bar"></i></div>}
+  </div></div>
+</section>
+
+<!-- HERRAMIENTAS: con qué trabaja BIE. La segunda vuelta solo sirve para que la barra no se corte -->
+<section id="herramientas" aria-labelledby="hr-h2">
+  <div class="section-inner">
+    <p class="section-label">Herramientas</p>
+    <h2 class="section-h2" id="hr-h2">Las herramientas <span class="serif">con las que trabajamos.</span></h2>
+  </div>
+  <div class="hr-clip"><ul class="hr-track" id="hr-track">
+    {[0, 1].map((v) => HERRAMIENTAS.map((h) => (
+      <li class="hr-c" aria-hidden={v ? 'true' : undefined}><span class="hr-k">
+        <span class="hr-a"><span class="hr-n">{h.nombre}</span><span class="hr-u">{h.uso}</span></span>
+        <span class:list={['hr-b', h.fondo ? !h.negra && 'hr-w' : 'hr-bn']} style={h.fondo && `background:${h.fondo}`} aria-hidden="true">
+          {h.logo && <img src={`/images/herramientas/${h.logo}.svg`} alt="" style={`width:${Math.min(80, Math.round(38 * Math.sqrt(h.prop!)))}%;aspect-ratio:${h.prop}`} loading="lazy" decoding="async" />}
+          {!h.solo && <span class={h.logo ? 'hr-m' : 'hr-n'}>{h.nombre}</span>}
+        </span>
+      </span></li>
+    )))}
+  </ul></div>
+  <div class="section-inner"><div class="hr-pie">
+    <button type="button" class="hr-pausa" id="hr-pausa">Pausar</button>
+    <p>Cada marca pertenece a su dueño. BIE las usa, no las representa.</p>
   </div></div>
 </section>
 

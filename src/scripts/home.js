@@ -648,6 +648,39 @@ function renderWork(){
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read, { passive: true }); read();
 })();
 
+// ═══ Herramientas: los cubos corren solos; al bajar, un frente los va girando a color ═══
+(function(){
+  const sec = document.getElementById('herramientas'), tr = document.getElementById('hr-track'), bt = document.getElementById('hr-pausa');
+  if (!sec || !tr) return;
+  const cs = Array.from(tr.children), n = cs.length / 2;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { cs.forEach((c) => c.classList.add('on')); return; }
+  let paso = 0, W = 0, x = 0, ult = 0, sy = scrollY, vel = 0, quieto = false, encima = false, ver = false;
+  const tocado = new Map();
+  const mide = () => { paso = cs[1].offsetLeft - cs[0].offsetLeft; W = innerWidth; };
+  function cuadro(t){
+    if (!ver) return;
+    requestAnimationFrame(cuadro);
+    const dt = Math.min(48, t - ult); ult = t;
+    const dy = Math.abs(scrollY - sy); sy = scrollY; vel += (Math.min(dy, 60) * 9 - vel) * .12;
+    if (!quieto) x = (x + (encima ? 0 : 52 + vel) * dt / 1000) % (paso * n);
+    tr.style.transform = 'translate3d(' + (-x).toFixed(1) + 'px,0,0)';
+    const r = tr.getBoundingClientRect(), H = innerHeight;
+    const p = Math.min(1, Math.max(0, (H * .92 - r.top) / (H * .44))), f = p * (W + paso) - paso * .5;
+    for (let i = 0; i < cs.length; i++) {
+      const c = i * paso - x + paso / 2;
+      if (c < -paso || c > W + paso) continue;
+      cs[i].classList.toggle('on', c < f || (tocado.get(cs[i]) || 0) > t);
+    }
+    sec.dataset.f = f > 0 && f < W ? f.toFixed(0) : '';
+  }
+  mide(); addEventListener('resize', mide, { passive: true }); addEventListener('load', mide);
+  new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v && !ver) { ver = true; mide(); sy = scrollY; ult = performance.now(); requestAnimationFrame(cuadro); } ver = v; }, { rootMargin: '80px 0px' }).observe(sec);
+  tr.addEventListener('pointerover', (e) => { const c = e.target.closest('.hr-c'); if (e.pointerType !== 'mouse') return; encima = true; if (c) tocado.set(c, 9e12); });
+  tr.addEventListener('pointerout', (e) => { const c = e.target.closest('.hr-c'); if (c && !c.contains(e.relatedTarget)) tocado.set(c, performance.now() + 500); if (!tr.contains(e.relatedTarget)) encima = false; });
+  tr.addEventListener('click', (e) => { const c = e.target.closest('.hr-c'); if (c && !encima) tocado.set(c, performance.now() + 2600); });
+  if (bt) bt.addEventListener('click', () => { quieto = !quieto; bt.textContent = quieto ? 'Seguir' : 'Pausar'; });
+})();
+
 // ═══ "Así de simple": tipografía en movimiento dirigida por el scroll ═══
 (function(){
   const sec = document.getElementById('simple'), h2 = document.getElementById('kin-h2');
