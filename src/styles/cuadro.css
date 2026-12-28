@@ -1,0 +1,50 @@
+/* ═══ El cuadro guía (28/12/2026): es el negocio de quien visita. Único rojo en movimiento; lo demás pasa a negro ═══ */
+#cx{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;z-index:98;pointer-events:none;background:#E53935;will-change:transform;opacity:0;transition:opacity .22s,background-color .3s}
+#cx.on{opacity:1}
+#cx.tinta{background:#080808}
+#cx b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:700 13px/1 var(--font);opacity:0;transition:opacity .2s}
+#cx.letra b{opacity:1}
+#cx.sobre{z-index:120}
+.cx-p{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;z-index:97;pointer-events:none;background:#080808;opacity:0}
+/* un solo rojo: los botones y marcas fijas van en negro y se encienden cuando el cuadro los toca */
+html body #progress{background:#080808;height:2px}
+html body .nav-link::after,html body .nav-link.active::after{background:#080808}
+html body .px-chips button.on{border-color:#080808}
+html body .ml-sel::after{border-color:#080808}
+html body .ty-in{color:var(--text);caret-color:var(--accent)}
+html body .btn-primary,html body .form-submit,html body .sim-cta,html body .nav-cta,html body .em-cta,html body .a01e-cta,html body .cat-btn-main{position:relative;isolation:isolate;overflow:hidden;background:#080808;color:#fff;border:0}
+html body .sim-cta{display:inline-block}
+html body .cat-btn-main{padding:18px 26px;text-decoration:none}
+html body .btn-primary:hover,html body .form-submit:hover,html body .sim-cta:hover,html body .nav-cta:hover,html body .em-cta:hover,html body .a01e-cta:hover,html body .cat-btn-main:hover{background:#080808;color:#fff}
+html body .btn-primary::before,html body .form-submit::before,html body .sim-cta::before,html body .nav-cta::before,html body .em-cta::before,html body .a01e-cta::before,html body .cat-btn-main::before{content:'';display:block!important;position:absolute;inset:0;z-index:-1;background:#d92d2a;transform:none;opacity:1;clip-path:inset(0 100% 0 0);transition:clip-path .42s steps(9)}
+html body .cx-lleno::before,html body .btn-primary:hover::before,html body .form-submit:hover::before,html body .sim-cta:hover::before,html body .nav-cta:hover::before,html body .em-cta:hover::before,html body .a01e-cta:hover::before,html body .cat-btn-main:hover::before{clip-path:inset(0)!important}
+/* comentarios: la frase se enciende al ritmo del cuadro */
+.cx-js #voces .voz-q i{font-style:normal;color:rgba(8,8,8,.13);transition:color .25s}
+.cx-js #voces .voz-q i.y{color:var(--text)}
+/* precios: el paquete que visita el cuadro se levanta */
+.cx-js .packs .pack{transition:transform .5s cubic-bezier(.2,.8,.1,1),border-color .3s!important}
+.cx-js .packs .pack.cx-aqui{border-color:#080808!important;transform:translateY(-10px)!important}
+.cx-js .pack-p b{transition:transform .45s cubic-bezier(.3,1.7,.5,1);transform-origin:0 80%}
+.cx-js .cx-aqui .pack-p b{transform:translateX(26px) scale(1.12)}
+/* catálogo: la casilla roja es el propio cuadro */
+@media (min-width:861px){.cx-js .px-map button.on{background:rgba(8,8,8,.09)}}
+/* problema: la fila que mira el cuadro se corre para dejarle sitio */
+.cx-js .qz-opt{transition:padding .4s cubic-bezier(.2,.8,.1,1),border-color .3s}
+html.cx-js body .qz-opt.cx-aqui{padding-left:clamp(34px,4vw,58px);color:var(--text)}
+html body .qz-opt:hover,html body .qz-opt.on{color:var(--text)}
+/* listas y pasos */
+.cx-js .a01e-list li{transition:transform .4s cubic-bezier(.2,.8,.1,1)}
+.cx-js .a01e-list li.cx-aqui{transform:translateX(12px)}
+html.cx-js body .est-l li{transition:padding .4s cubic-bezier(.2,.8,.1,1)}
+html.cx-js body .est-l li.cx-aqui{padding-left:30px}
+.cx-js .est-l li.cx-aqui::before,.cx-js .a01e-list li.cx-aqui::before{opacity:0}
+html body .est-l li::before,html body .ml-points li::before,html body .pack-l li::before{background:#080808}
+.cx-js .kin-step.on .kin-n{opacity:0}
+/* final: el cuadro completa el píxel cortado del logo */
+html body .footer-mark img{width:clamp(190px,23vw,320px)!important;height:auto!important}
+/* formulario: el campo que sigue */
+html body .ml-field input.cx-aqui,html body .ml-field select.cx-aqui{border-bottom-color:#080808}
+/* con movimiento reducido la primera pantalla quedaba en blanco: ahora muestra el título, los botones y el cuadro quieto */
+@media (prefers-reduced-motion:reduce){#hero.cubo{height:100svh}#hero .cubo-sticky{position:relative;height:100%}#hero #cubo-poster,#hero #cubo-labels{display:none}#hero .cubo-copy{opacity:1!important;visibility:visible!important}#hero .cubo-line{opacity:0!important}#hero .cubo-line[data-i="2"]{opacity:1!important;transform:none}#hero .cubo-line[data-i="2"] a{pointer-events:auto!important}}
+@media (prefers-reduced-motion:reduce){#cx,.cx-p{transition:none}.cx-js #voces .voz-q i{color:inherit}.cx-js .packs .pack.cx-aqui{transform:none!important}html body [class*=btn-]::before,html body .sim-cta::before,html body .form-submit::before,html body .nav-cta::before{transition:none}}
+@media print{#cx,.cx-p{display:none}}
