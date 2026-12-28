@@ -10,7 +10,7 @@ import cuadroJs from '../scripts/cuadro.js?url';
 import cuadroCss from '../styles/cuadro.css?raw';
 import { TASTING_ALT } from '../data/tasting-alt';
 import { RESENAS, REDES } from '../data/testimonios';
-import { HERRAMIENTAS, EN_GRANDE, SOLO_LOGOS_LIBRES } from '../data/herramientas';
+import { HERRAMIENTAS, SOLO_LOGOS_LIBRES } from '../data/herramientas';
 const UI_STATIC = Object.fromEntries(Object.entries(UI).filter(([, v]) => typeof v.es !== 'function'));
 const es = (k: string) => UI[k].es as string;
 // Destinos de WhatsApp renderizados en servidor (H04 de la auditoría 2026-09-11: sin esto,
@@ -1478,52 +1478,36 @@ html body #voces .voz-g{width:30px;height:30px;transition:transform .35s cubic-b
 html body #voces .voz.on .voz-g{animation:voz-g .8s .35s cubic-bezier(.3,1.7,.5,1) both}
 html body #voces .voz-link:hover .voz-g{transform:scale(1.16)}
 @keyframes voz-g{0%{opacity:0;scale:.2}60%{opacity:1}100%{opacity:1;scale:1}}
-/* herramientas: un cubo gigante gira con el scroll, se achica y queda al centro de una pared con todas */
-html body #herramientas{padding:0;position:relative}
-.hr-sticky{--c:7;--g:clamp(5px,.6vw,9px);--s:min(calc((100vw - 96px)/7),calc((100vh - 270px)/3));box-sizing:border-box;padding:clamp(80px,11vh,104px) 0 clamp(14px,3vh,30px);display:flex;flex-direction:column;overflow:hidden}
-.hr-sticky>.section-inner{width:100%;flex:none}
-html body #herramientas .section-h2{font-size:clamp(26px,3vw,44px);max-width:none}
-html body #herramientas .section-h2 .serif{color:var(--text3)}
-.hr-stage{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin:clamp(14px,3vh,30px) 0 clamp(8px,1.6vh,16px)}
-.hr-wall{display:grid;grid-template-columns:repeat(var(--c),var(--s));grid-auto-rows:var(--s);grid-auto-flow:dense;gap:var(--g);margin:0;padding:0;list-style:none}
-.hr-c{position:relative;perspective:calc(var(--s)*4);-webkit-tap-highlight-color:transparent}
-.hr-c.hr-bie{grid-area:2/4/auto/auto;--z:var(--s)}
+/* herramientas: una fila sin fin de cubos grandes; el scroll la hace correr y cada cubo gira al color de su marca al pasar */
+html body #herramientas{padding:0;position:relative;overflow:visible}
+.hr-sticky{--s:clamp(190px,min(41vh,25vw),460px);--g:clamp(10px,1.1vw,20px);box-sizing:border-box;padding:clamp(84px,12vh,120px) 0 clamp(20px,5vh,54px);display:flex;flex-direction:column;justify-content:center;gap:clamp(26px,6vh,64px);overflow:hidden}
+.hr-sticky>.section-inner{width:100%}
+.hr-fila{display:flex;gap:var(--g);margin:0;padding:0 clamp(22px,4vw,44px);list-style:none;overflow-x:auto}
+.hr-c{position:relative;flex:none;width:var(--s);height:var(--s);perspective:calc(var(--s)*3.2);-webkit-tap-highlight-color:transparent}
 .hr-k{position:absolute;inset:0;display:block;transform-style:preserve-3d}
 .hr-a,.hr-b{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--s)*.1);text-align:center;color:#fff;background:#080808}
-.hr-a{display:none;gap:calc(var(--s)*.05);padding:4%}
+.hr-a{display:none;gap:calc(var(--s)*.035);padding:6%}
 .hr-b.hr-n{color:#080808}.hr-b.hr-w{box-shadow:inset 0 0 0 1px rgba(8,8,8,.16)}
-.hr-b img{display:block;width:44%;height:42%;object-fit:contain}
+.hr-b img{display:block;width:46%;height:42%;object-fit:contain}
 .hr-b.hr-solo img{width:66%}
-.hr-b .hr-f{display:flex;align-items:center;justify-content:center;width:54%;height:54%;background:#fff}.hr-b .hr-f img{width:66%;height:66%}
-.hr-b.hr-cf{gap:calc(var(--s)*.07)}
-.hr-t{font-weight:700;font-size:max(9.5px,calc(var(--s)*.094));line-height:1.02;letter-spacing:-.02em}
-.hr-sl .hr-t{font-size:max(12px,calc(var(--s)*.15))}
-.hr-mini .hr-u,.hr-mini .hr-b:not(.hr-sl) .hr-t{display:none}.hr-mini .hr-a .hr-t{font-size:9px}
-.hr-a .hr-t{font-size:max(11px,calc(var(--s)*.12))}
-.hr-u{font-size:max(9.5px,calc(var(--s)*.078));line-height:1.15;color:#c4c4c4}
-.hr-bie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hr-nota{margin:0;font-size:13px;line-height:1.4;color:var(--text2)}
+.hr-t{font-weight:700;font-size:calc(var(--s)*.088);line-height:1.02;letter-spacing:-.025em}
+.hr-a .hr-t{font-size:calc(var(--s)*.108)}.hr-sl .hr-t{font-size:calc(var(--s)*.15)}
+.hr-u{font-size:max(12px,calc(var(--s)*.056));line-height:1.2;color:#c4c4c4}
+.hr-pie{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap}
+.hr-pie p{margin:0;font-size:13.5px;line-height:1.4;color:var(--text2)}
+.hr-pausa{display:none;background:none;border:0;padding:12px 0;font:500 15px/1 var(--font);color:var(--text);text-decoration:underline;text-underline-offset:5px;cursor:pointer;min-width:52px;text-align:left}
 /* con movimiento */
-#herramientas.hr-va{height:calc(100vh + 440vh)}
+#herramientas.hr-va{height:360vh}
 .hr-va .hr-sticky{position:sticky;top:0;height:100vh;height:100svh}
-.hr-va .hr-a{display:flex}
+.hr-va .hr-fila{position:relative;display:block;height:var(--s);padding:0;overflow:visible}
+.hr-va .hr-c{position:absolute;left:0;top:0;will-change:transform}
+.hr-va .hr-a{display:flex}.hr-va .hr-pausa{display:block}
 .hr-va .hr-a,.hr-va .hr-b{backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .hr-va .hr-a{transform:translateZ(calc(var(--s)/2))}
 .hr-va .hr-b{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
 .hr-va .hr-x .hr-b{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
-.hr-va .hr-bie img{visibility:hidden}
-.hr-big{position:absolute;left:50%;top:50%;width:0;height:0;display:none;perspective:1500px;pointer-events:none}
-.hr-va .hr-big{display:block}
-.hr-gk{position:absolute;left:calc(var(--s)/-2);top:calc(var(--s)/-2);width:var(--s);height:var(--s);transform-style:preserve-3d}
-.hr-gk>span{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;visibility:hidden}
-.hr-gk>.hr-tapa{background:#1d1d1d;visibility:visible}
-.hr-gk .hr-t,.hr-mini .hr-gk .hr-b .hr-t{display:block;font-size:calc(var(--s)*.088)}
-.hr-20 b{display:block;font-weight:700;font-size:calc(var(--s)*.5);line-height:.86;letter-spacing:-.06em}
-.hr-20 i{font-style:normal;font-weight:600;font-size:calc(var(--s)*.075);line-height:1.12;letter-spacing:-.02em}
-@media (max-aspect-ratio:1/1){
-  .hr-sticky{--c:4;--s:min(calc((100vw - 34px)/4),calc((100vh - 250px)/6))}
-  .hr-c.hr-bie{grid-area:3/2/span 2/span 2}
-}
+@media (max-aspect-ratio:1/1){.hr-sticky{--s:clamp(170px,min(60vw,38vh),400px)}}
+@media (max-height:560px) and (min-aspect-ratio:1/1){.hr-sticky{--s:44vh;gap:3vh;padding:70px 0 8px}html body #herramientas .section-h2{font-size:26px}html body #herramientas .section-label{display:none}.hr-pausa{padding:4px 0}}
 @media (prefers-reduced-motion: reduce){html body #voces .voz.on .voz-g{animation:none}}
 .voces-bar{margin-top:clamp(24px,4vh,44px)}
 @media (max-width:860px){
@@ -2306,29 +2290,28 @@ html body .ty-marca .ty-m3{text-transform:none;background:var(--ty-accent,#E5393
   </div></div>
 </section>
 
-<!-- HERRAMIENTAS: con qué trabaja BIE. Sin JavaScript o con movimiento reducido se ve la pared quieta, a color -->
-<section id="herramientas" aria-labelledby="hr-h2" data-grande={EN_GRANDE.join('|')}>
+<!-- HERRAMIENTAS: con qué trabaja BIE. Sin JavaScript o con movimiento reducido es una fila a color que se desliza a mano -->
+<section id="herramientas" aria-labelledby="hr-h2">
   <div class="hr-sticky">
     <div class="section-inner">
       <p class="section-label">Herramientas</p>
       <h2 class="section-h2" id="hr-h2">Las herramientas <span class="serif">con las que trabajamos.</span></h2>
     </div>
-    <div class="hr-stage" id="hr-stage">
-      <ul class="hr-wall" id="hr-wall">
-        {HERRAMIENTAS.map((h) => SOLO_LOGOS_LIBRES && h.permiso ? { ...h, logo: '', ficha: false, solo: false } : h).map((h, i) => (
-          <li class:list={['hr-c', i % 2 && 'hr-x']} data-n={h.nombre}><span class="hr-k">
-            <span class="hr-a" aria-hidden="true"><span class="hr-t">{h.nombre}</span><span class="hr-u">{h.uso}</span></span>
-            <span class:list={['hr-b', h.negra && 'hr-n', h.fondo === '#ffffff' && 'hr-w', h.solo && 'hr-solo', h.ficha && 'hr-cf', !h.logo && 'hr-sl']} style={`background:${h.fondo}`}>
-              {h.logo && (h.ficha ? <span class="hr-f"><img src={`/images/herramientas/${h.logo}.svg`} alt="" decoding="async" /></span> : <img src={`/images/herramientas/${h.logo}.svg`} alt={h.solo ? h.nombre : ''} decoding="async" />)}
-              {!h.solo && <span class="hr-t">{h.nombre}</span>}
-            </span>
-          </span></li>
-        ))}
-        <li class="hr-c hr-bie" role="presentation"><img src="/images/marca/bie-cuadro.webp" alt="" decoding="async" /></li>
-      </ul>
-      <div class="hr-big" id="hr-big" aria-hidden="true"></div>
-    </div>
-    <div class="section-inner"><p class="hr-nota">Cada marca pertenece a su dueño. BIE las usa, no las representa.</p></div>
+    <ul class="hr-fila" id="hr-fila">
+      {HERRAMIENTAS.map((h) => SOLO_LOGOS_LIBRES && h.permiso ? { ...h, logo: '', solo: false } : h).map((h, i) => (
+        <li class:list={['hr-c', i % 2 && 'hr-x']}><span class="hr-k">
+          <span class="hr-a" aria-hidden="true"><span class="hr-t">{h.nombre}</span><span class="hr-u">{h.uso}</span></span>
+          <span class:list={['hr-b', h.negra && 'hr-n', h.fondo === '#ffffff' && 'hr-w', h.solo && 'hr-solo', !h.logo && 'hr-sl']} style={`background:${h.fondo}`}>
+            {h.logo && <img src={`/images/herramientas/${h.logo}.svg`} alt={h.solo ? h.nombre : ''} decoding="async" />}
+            {!h.solo && <span class="hr-t">{h.nombre}</span>}
+          </span>
+        </span></li>
+      ))}
+    </ul>
+    <div class="section-inner"><div class="hr-pie">
+      <button type="button" class="hr-pausa" id="hr-pausa">Pausar</button>
+      <p>Cada marca pertenece a su dueño. BIE las usa, no las representa.</p>
+    </div></div>
   </div>
 </section>
 

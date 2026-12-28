@@ -95,8 +95,8 @@ const partes=[
   const f=fs.find(e=>e.tagName==='SELECT'?e.selectedIndex<1:!e.value.trim());if(!f||box(sub).top<H*.42)return boton(sub,'manda',22);if(f===document.activeElement||visto(box(f))){marca(f);return enLinea(f,'ml'+f.id)}return boton(sub,'manda',22)}],
  // 14. el sitio que le esperaba: completa el logo
  [$('footer'),()=>{const r=box($('.footer-mark img')),s=r.width*.08;return[r.left+r.width*.975,r.top+r.height*.198,s,'logo',{sin:1}]}],
- // 15. herramientas (va después de las reseñas; al final de la lista para no mover los números de arriba): al abrirse la pared se posa en el cubo de BIE
- [$('#herramientas'),()=>{const f=$('#herramientas').dataset.f,b=$('.hr-bie');if(!calm&&f==='pared'){const r=box(b);return[r.right-2,r.top+2,cl(r.width*.13,9,20),'pared',{firme:1}]}return tras($('#hr-h2'),'t-hr')}]
+ // 15. herramientas (va después de las reseñas; al final de la lista para no mover los números de arriba): va sobre el frente que da color
+ [$('#herramientas'),()=>{const f=+$('#herramientas').dataset.f;if(calm||!f)return tras($('#hr-h2'),'t-hr');const r=box($('#hr-fila'));return[cl(f,14,W-14),r.top-14,20,'frente',{firme:1}]}]
 ];
 const punto=(l,k)=>{const r=box(l);return[Math.max(8,r.left-6),r.top+Math.min(r.height/2,13),13,k]};
 

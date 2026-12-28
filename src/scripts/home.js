@@ -648,65 +648,45 @@ function renderWork(){
   addEventListener('scroll', read, { passive: true }); addEventListener('resize', read, { passive: true }); read();
 })();
 
-// ═══ Herramientas: todo lo mueve el scroll. Un cubo gigante muestra una marca por vuelta, se achica y la pared entera gira a color ═══
+// ═══ Herramientas: fila sin fin. Corre sola despacio y con el scroll corre de verdad; cada cubo gira a color al cruzar el frente ═══
 (function(){
-  const sec = document.getElementById('herramientas'), stage = document.getElementById('hr-stage'), wall = document.getElementById('hr-wall'), big = document.getElementById('hr-big');
-  if (!sec || !big || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sec = document.getElementById('herramientas'), fila = document.getElementById('hr-fila'), bt = document.getElementById('hr-pausa');
+  if (!sec || !fila || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   sec.classList.add('hr-va');
-  const stick = sec.firstElementChild, bie = wall.querySelector('.hr-bie'), cs = Array.from(wall.querySelectorAll('.hr-c:not(.hr-bie)')), ks = cs.map((c) => c.querySelector('.hr-k'));
-  // caras del cubo gigante: cuántas son, las marcas elegidas y, al final, BIE
-  const gk = document.createElement('div'); gk.className = 'hr-gk';
-  const car = [], pon = (el) => { car.push(el); gk.appendChild(el); };
-  const uno = document.createElement('span'); uno.className = 'hr-b hr-20'; uno.innerHTML = '<b>' + cs.length + '</b><i>herramientas,<br>un solo equipo</i>'; pon(uno);
-  sec.dataset.grande.split('|').forEach((n) => { const c = cs.find((k) => k.dataset.n === n); if (c) pon(c.querySelector('.hr-b').cloneNode(true)); });
-  const fin = document.createElement('span'); fin.className = 'hr-b'; const lg = bie.querySelector('img').cloneNode(); lg.style.cssText = 'width:100%;height:100%;object-fit:cover'; fin.appendChild(lg); pon(fin);
-  const tapa = document.createElement('span'); tapa.className = 'hr-tapa'; gk.appendChild(tapa); big.appendChild(gk);
-  const V = car.length - 1, cl = (v) => Math.min(1, Math.max(0, v)), sm = (u) => u * u * (3 - 2 * u), io = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-  const A = .56, Z = .74; // hasta A gira el cubo gigante; de A a Z se achica; desde ahí la ola termina
-  let L = 0, dx = 0, dy = 0, esc = 1, ds = [], dm = 1, wv = 0, ant = -1, ver = false;
+  const stick = sec.firstElementChild, cs = Array.from(fila.children), ks = cs.map((c) => c.firstElementChild), n = cs.length;
+  const cl = (v) => Math.min(1, Math.max(0, v)), io = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+  let s = 0, paso = 0, W = 0, H = 0, solo = 0, ult = 0, quieto = false, encima = false, ver = false;
   const vivo = new Map();
-  function mide(){
-    if (innerWidth === wv && L) return; wv = innerWidth;
-    const w = stage.clientWidth, h = stage.clientHeight, alto = w <= h * 1.12, c = alto ? 4 : 7, f = alto ? 6 : 3, g = Math.max(5, Math.min(9, w * .006)), m = alto ? 20 : 48;
-    const s = Math.floor(Math.min((w - m - g * (c - 1)) / c, (h - g * (f - 1)) / f));
-    stick.style.setProperty('--c', c); stick.style.setProperty('--g', g + 'px'); stick.style.setProperty('--s', s + 'px');
-    stick.classList.toggle('hr-mini', s < 66); bie.style.gridArea = alto ? '3 / 2 / span 2 / span 2' : '2 / 4 / auto / auto';
-    L = Math.floor(Math.min(h * .98, w * .82)); big.style.setProperty('--s', L + 'px');
-    const S = stage.getBoundingClientRect(), B = bie.getBoundingClientRect(), bx = B.left + B.width / 2, by = B.top + B.height / 2;
-    dx = bx - S.left - S.width / 2; dy = by - S.top - S.height / 2; esc = B.width / L;
-    ds = cs.map((k) => { return Math.hypot(k.offsetLeft + k.offsetWidth / 2 - bie.offsetLeft - bie.offsetWidth / 2, k.offsetTop + k.offsetHeight / 2 - bie.offsetTop - bie.offsetHeight / 2); }); dm = Math.max(...ds);
-    ks.forEach((k) => { k.style.transform = 'translateZ(' + -s / 2 + 'px)'; }); ant = -1;
-  }
-  function cuadro(now){
+  const mide = () => { s = cs[0].offsetWidth; paso = s + parseFloat(getComputedStyle(fila).columnGap || 14); W = innerWidth; H = stick.offsetHeight; };
+  function cuadro(t){
     if (!ver) return;
     requestAnimationFrame(cuadro);
-    const p = cl(-sec.getBoundingClientRect().top / (sec.offsetHeight - stick.offsetHeight));
-    if (Math.abs(p - ant) < .00005 && !vivo.size) return; ant = p;
-    // cubo gigante: cada vuelta descansa un momento de frente
-    const t = cl(p / A) * V, i = Math.min(V - 1, Math.floor(t)), e = io(cl((t - i - .16) / .68)), giro = i + e;
-    const z = sm(cl((p - A) / (Z - A))), k = 1 + (esc - 1) * z, tumbo = Math.sin(Math.PI * e);
-    car.forEach((c, n) => { const on = Math.abs(n - giro) < 1; c.style.visibility = on ? 'visible' : 'hidden'; if (on) c.style.transform = 'rotateY(' + n * 90 + 'deg) translateZ(' + L / 2 + 'px)'; });
-    tapa.style.transform = 'rotateX(90deg) translateZ(' + L / 2 + 'px)';
-    big.style.transform = 'translate(' + (dx * z).toFixed(1) + 'px,' + (dy * z).toFixed(1) + 'px) scale(' + k.toFixed(4) + ')';
-    gk.style.transform = 'translateZ(' + -L / 2 * (1 + .22 * tumbo) + 'px) rotateX(' + (-13 * tumbo).toFixed(2) + 'deg) rotateY(' + (-90 * giro).toFixed(2) + 'deg)';
-    // pared: los cubos salen de detrás del gigante mientras se achica, y cada uno gira cuando le llega la ola
-    const ab = cl((p - A) / (Z - A)), o = cl((p - A - .08) / (.95 - A - .08)), s = parseFloat(stick.style.getPropertyValue('--s'));
-    cs.forEach((c, n) => {
-      let u = io(cl((o - ds[n] / dm * .62) / .38));
-      const q = vivo.get(c); if (q) { const v = cl((now - q) / 1500); if (v >= 1) vivo.delete(c); else if (u === 1) u = 1 - Math.sin(Math.PI * cl(v)) ** .6; }
-      const y = c.classList.contains('hr-x'), l = Math.sin(Math.PI * u), sale = sm(cl((ab - ds[n] / dm * .55) / .45));
-      c.style.visibility = sale > 0 ? '' : 'hidden'; c.style.transform = sale < 1 ? 'scale(' + (.2 + .8 * sale).toFixed(3) + ')' : ''; c.style.opacity = sale < .5 ? (sale * 2).toFixed(2) : '';
-      ks[n].style.transform = 'translateZ(' + (-s / 2 + s * .45 * l).toFixed(1) + 'px) rotate' + (y ? 'X' : 'Y') + '(' + (-90 * u).toFixed(2) + 'deg)';
-      c.style.zIndex = l > .01 ? 2 : '';
-    });
-    sec.dataset.f = p < A ? 'cubo' : p > .93 ? 'pared' : '';
+    const dt = Math.min(48, t - ult); ult = t;
+    if (!quieto && !encima) solo += dt * .042;
+    const top = sec.getBoundingClientRect().top, largo = n * paso, p = cl(-top / (sec.offsetHeight - H));
+    const x = solo + (H - top) * Math.min(2, largo / (3.6 * H));
+    // el frente entra con la sección, se queda a dos tercios y al final deja todo a color
+    const f = W * .68 * cl((H * .95 - top) / (H * .9)) + (W * .32 + paso) * cl((p - .84) / .13) - paso * .4 * cl(top / H);
+    for (let i = 0; i < n; i++) {
+      const l = (((i * paso - x) % largo) + largo) % largo, px = l > largo - paso * 1.5 ? l - largo : l, c = px + s / 2;
+      if (px > W + paso * .5) { cs[i].style.visibility = 'hidden'; continue; }
+      let u = io(cl((f - c) / (paso * 1.3) + .5));
+      const q = vivo.get(cs[i]); if (q) { const v = cl((t - q) / 1700); if (v >= 1) vivo.delete(cs[i]); else if (u > .98) u = 1 - Math.pow(Math.sin(Math.PI * v), .6); }
+      const alto = Math.sin(Math.PI * u);
+      cs[i].style.visibility = ''; cs[i].style.zIndex = alto > .01 ? 2 : '';
+      cs[i].style.transform = 'translate3d(' + px.toFixed(1) + 'px,0,0)';
+      ks[i].style.transform = 'translateZ(' + (s * (.16 * alto - .5)).toFixed(1) + 'px) rotate' + (i % 2 ? 'X' : 'Y') + '(' + (-90 * u).toFixed(2) + 'deg)';
+    }
+    sec.dataset.f = f > 0 && f < W && top < H * .4 ? f.toFixed(0) : '';
   }
-  mide(); addEventListener('resize', mide, { passive: true }); addEventListener('load', () => { wv = 0; mide(); });
-  new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v && !ver) { ver = true; ant = -1; requestAnimationFrame(cuadro); } ver = v; }, { rootMargin: '80px 0px' }).observe(sec);
-  // en la pared, pasar el mouse o tocar un cubo lo gira para decir para qué se usa
-  const toca = (e) => { const c = e.target.closest('.hr-c:not(.hr-bie)'); if (c && !vivo.has(c)) vivo.set(c, performance.now()); };
-  wall.addEventListener('pointerover', (e) => { if (e.pointerType === 'mouse' && !(e.relatedTarget && e.target.closest('.hr-c')?.contains(e.relatedTarget))) toca(e); });
-  wall.addEventListener('click', toca);
+  mide(); addEventListener('resize', mide, { passive: true }); addEventListener('load', mide);
+  new IntersectionObserver((e) => { const v = e[e.length - 1].isIntersecting; if (v && !ver) { ver = true; mide(); ult = performance.now(); requestAnimationFrame(cuadro); } ver = v; }, { rootMargin: '80px 0px' }).observe(sec);
+  // pasar el mouse o tocar un cubo lo gira para decir para qué se usa
+  const toca = (e) => { const c = e.target.closest('.hr-c'); if (c && !vivo.has(c)) vivo.set(c, performance.now()); };
+  fila.addEventListener('pointerover', (e) => { if (e.pointerType !== 'mouse') return; encima = true; const c = e.target.closest('.hr-c'); if (c && !c.contains(e.relatedTarget)) toca(e); });
+  fila.addEventListener('pointerout', (e) => { if (!fila.contains(e.relatedTarget)) encima = false; });
+  fila.addEventListener('click', toca);
+  if (bt) bt.addEventListener('click', () => { quieto = !quieto; bt.textContent = quieto ? 'Seguir' : 'Pausar'; });
 })();
 
 // ═══ "Así de simple": tipografía en movimiento dirigida por el scroll ═══
