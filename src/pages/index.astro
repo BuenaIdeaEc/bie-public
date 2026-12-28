@@ -1491,13 +1491,13 @@ html body #herramientas{padding:0;position:relative;overflow:visible}
 .hr-b img{display:block;width:46%;height:42%;object-fit:contain}
 .hr-b.hr-solo img{width:66%}
 .hr-t{font-weight:700;font-size:calc(var(--s)*.088);line-height:1.02;letter-spacing:-.025em}
-.hr-a .hr-t{font-size:calc(var(--s)*.108)}.hr-sl .hr-t{font-size:calc(var(--s)*.15)}
+.hr-a .hr-t{font-size:calc(var(--s)*.108)}.hr-sl .hr-t{font-size:calc(var(--s)*.15)}.hr-sl.hr-corto .hr-t{font-size:calc(var(--s)*.27);letter-spacing:-.045em}
 .hr-u{font-size:max(12px,calc(var(--s)*.056));line-height:1.2;color:#c4c4c4}
 .hr-pie{display:flex;align-items:center;gap:6px 28px;flex-wrap:wrap}
 .hr-pie p{margin:0;font-size:13.5px;line-height:1.4;color:var(--text2)}
 .hr-pausa{display:none;background:none;border:0;padding:12px 0;font:500 15px/1 var(--font);color:var(--text);text-decoration:underline;text-underline-offset:5px;cursor:pointer;min-width:52px;text-align:left}
 /* con movimiento */
-#herramientas.hr-va{height:360vh}
+#herramientas.hr-va{height:420vh}
 .hr-va .hr-sticky{position:sticky;top:0;height:100vh;height:100svh}
 .hr-va .hr-fila{position:relative;display:block;height:var(--s);padding:0;overflow:visible}
 .hr-va .hr-c{position:absolute;left:0;top:0;will-change:transform}
@@ -2301,7 +2301,7 @@ html body .ty-marca .ty-m3{text-transform:none;background:var(--ty-accent,#E5393
       {HERRAMIENTAS.map((h) => SOLO_LOGOS_LIBRES && h.permiso ? { ...h, logo: '', solo: false } : h).map((h, i) => (
         <li class:list={['hr-c', i % 2 && 'hr-x']}><span class="hr-k">
           <span class="hr-a" aria-hidden="true"><span class="hr-t">{h.nombre}</span><span class="hr-u">{h.uso}</span></span>
-          <span class:list={['hr-b', h.negra && 'hr-n', h.fondo === '#ffffff' && 'hr-w', h.solo && 'hr-solo', !h.logo && 'hr-sl']} style={`background:${h.fondo}`}>
+          <span class:list={['hr-b', h.negra && 'hr-n', /^#f[a-f]f/.test(h.fondo) && 'hr-w', h.solo && 'hr-solo', !h.logo && 'hr-sl', !h.logo && h.nombre.length < 5 && 'hr-corto']} style={`background:${h.fondo}`}>
             {h.logo && <img src={`/images/herramientas/${h.logo}.svg`} alt={h.solo ? h.nombre : ''} decoding="async" />}
             {!h.solo && <span class="hr-t">{h.nombre}</span>}
           </span>

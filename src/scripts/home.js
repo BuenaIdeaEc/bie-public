@@ -655,20 +655,21 @@ function renderWork(){
   sec.classList.add('hr-va');
   const stick = sec.firstElementChild, cs = Array.from(fila.children), ks = cs.map((c) => c.firstElementChild), n = cs.length;
   const cl = (v) => Math.min(1, Math.max(0, v)), io = (u) => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-  let s = 0, paso = 0, W = 0, H = 0, solo = 0, ult = 0, quieto = false, encima = false, ver = false;
+  let s = 0, paso = 0, m = 0, W = 0, H = 0, solo = 0, ult = 0, quieto = false, encima = false, ver = false;
   const vivo = new Map();
-  const mide = () => { s = cs[0].offsetWidth; paso = s + parseFloat(getComputedStyle(fila).columnGap || 14); W = innerWidth; H = stick.offsetHeight; };
+  const mide = () => { s = cs[0].offsetWidth; paso = s + parseFloat(getComputedStyle(fila).columnGap || 14); W = innerWidth; H = stick.offsetHeight; m = document.getElementById('hr-h2').getBoundingClientRect().left; };
   function cuadro(t){
     if (!ver) return;
     requestAnimationFrame(cuadro);
     const dt = Math.min(48, t - ult); ult = t;
-    if (!quieto && !encima) solo += dt * .042;
-    const top = sec.getBoundingClientRect().top, largo = n * paso, p = cl(-top / (sec.offsetHeight - H));
-    const x = solo + (H - top) * Math.min(2, largo / (3.6 * H));
+    const top = sec.getBoundingClientRect().top, largo = n * paso, fin = sec.offsetHeight - H, p = cl(-top / fin);
+    if (top > H) solo = 0; else if (top < H * .25 && !quieto && !encima) solo += dt * .042;
+    // la primera entra por la derecha y se alinea con el título; desde ahí la fila corre y no se acaba
+    const x = solo - m - W * .45 * cl(top / H) + Math.max(0, -top) * Math.min(2.6, (largo - W * .5) / fin);
     // el frente entra con la sección, se queda a dos tercios y al final deja todo a color
     const f = W * .68 * cl((H * .95 - top) / (H * .9)) + (W * .32 + paso) * cl((p - .84) / .13) - paso * .4 * cl(top / H);
     for (let i = 0; i < n; i++) {
-      const l = (((i * paso - x) % largo) + largo) % largo, px = l > largo - paso * 1.5 ? l - largo : l, c = px + s / 2;
+      const l = i * paso - x, px = l + Math.max(0, Math.ceil((-1.5 * paso - l) / largo)) * largo, c = px + s / 2;
       if (px > W + paso * .5) { cs[i].style.visibility = 'hidden'; continue; }
       let u = io(cl((f - c) / (paso * 1.3) + .5));
       const q = vivo.get(cs[i]); if (q) { const v = cl((t - q) / 1700); if (v >= 1) vivo.delete(cs[i]); else if (u > .98) u = 1 - Math.pow(Math.sin(Math.PI * v), .6); }
