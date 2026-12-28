@@ -118,6 +118,13 @@ input[type=range]::-moz-range-thumb{width:46px;height:46px;background:var(--ink)
 .how li b{font-size:clamp(30px,5.2vw,82px);letter-spacing:-.05em;line-height:1}
 .how li p{font-size:clamp(17px,1.5vw,21px)}.how li p em{font-style:normal;font-weight:700;display:block}
 .how .a{width:20px;height:20px}
+/* work */
+.work{height:230vh;position:relative;background:var(--ink)}
+.work .f{position:sticky;top:0;height:100svh;overflow:hidden}
+.work .f>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:44% 40%}
+.work .f h2{position:absolute;left:var(--g);bottom:7vh;width:min-content;color:#fff;font-size:clamp(56px,13.4vw,230px);text-shadow:0 0 60px #0007}
+.about{background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:center;padding:40px var(--g) clamp(70px,9vw,130px)}
+.about p{font-size:clamp(20px,2.4vw,34px);letter-spacing:-.02em;line-height:1.25;max-width:27em;flex:1 1 300px}
 /* faq */
 details{border-top:1.5px solid var(--ink)}details:last-child{border-bottom:1.5px solid var(--ink)}
 summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;font-weight:700;font-size:clamp(24px,3.6vw,56px);letter-spacing:-.04em;line-height:1.05;padding:clamp(18px,2.2vw,32px) 0;transition:padding .4s var(--e)}
@@ -168,13 +175,13 @@ footer{position:absolute!important;left:var(--g);right:var(--g);bottom:24px;disp
 </div>
 <div class="dev" aria-hidden="true"><div class="case"><div class="scr">
 <div class="s"><div class="find"><span id="typed"></span><i class="a" data-a="0" style="display:inline-block;width:1px;height:1em;margin-left:.6em;vertical-align:-.1em"></i></div><div class="ln"></div><div class="ln m"></div><div class="ln n"></div><div class="ln" style="margin-top:2.4em"></div><div class="ln m"></div></div>
-<div class="s old"><h4>La Esquina</h4><div class="post"><small>Publicado hace 6 años</small><p class="m" style="font-size:1.15em;margin-top:.5em">Pan de masa madre. Pedidos y precios en el local.</p><img src="/images/two-languages/bread.webp" alt=""></div><div class="post"><div class="ln" style="margin-top:0"></div><div class="ln m"></div></div><i class="a" data-a="1" style="position:absolute;right:2.6em;top:14em"></i></div>
+<div class="s old"><h4>La Esquina</h4><div class="post"><small>Publicado hace 6 años</small><p class="m" style="font-size:1.15em;margin-top:.5em">Pan de masa madre. Pedidos y precios en el local.</p><img src="/images/two-languages/sourdough.webp" alt=""></div><div class="post"><div class="ln" style="margin-top:0"></div><div class="ln m"></div></div><i class="a" data-a="1" style="position:absolute;right:2.6em;top:14em"></i></div>
 <div class="s chat"><h4>La Esquina</h4><p class="bub o">Hi! Do you have bread for Saturday?</p><p class="bub o">Do you speak English?</p><small style="align-self:flex-end"><span class="t" lang="en">Sent. No answer.</span><span class="t" lang="es">Enviado. Sin respuesta.</span></small><i class="a" data-a="2" style="margin:1.4em 1em"></i></div>
 <div class="s chat"><h4><span class="t" lang="en">Another bakery</span><span class="t" lang="es">Otra panadería</span></h4><p class="bub o">Hi! Do you have bread for Saturday?</p><p class="bub">Yes, we do! What time?</p><p class="bub o">Great, see you at ten.</p><i class="a" data-a="3" style="margin:1em;align-self:flex-end"></i></div>
 <div class="s new" id="new"><div class="roll"><div class="hd pc" data-at="4"><span>La Esquina</span><i id="tag">EN</i></div>
 <div class="ttl pc" data-at="4"><span class="p">Sourdough bread, baked every morning.</span><span class="q">Pan de masa madre, horneado cada mañana.</span></div>
 <div class="tabs"><u class="pc" data-at="5"><span class="t" lang="en">About us</span><span class="t" lang="es">Quiénes somos</span></u><u class="pc" data-at="5" style="transition-delay:.08s"><span class="t" lang="en">Our bread</span><span class="t" lang="es">Nuestro pan</span></u><u class="pc" data-at="5" style="transition-delay:.16s"><span class="t" lang="en">Why us</span><span class="t" lang="es">Por qué elegirnos</span></u><u class="pc" data-at="5" style="transition-delay:.24s"><span class="t" lang="en">Hours</span><span class="t" lang="es">Horario</span></u><u class="pc" data-at="5" style="transition-delay:.32s"><span class="t" lang="en">Contact</span><span class="t" lang="es">Contacto</span></u></div>
-<div class="gal"><img class="pc" data-at="6" src="/images/two-languages/bread.webp" alt=""><img class="pc" data-at="6" style="transition-delay:.1s" src="/images/two-languages/coffee.webp" alt=""><img class="pc" data-at="6" style="transition-delay:.2s" src="/images/two-languages/pastry.webp" alt=""></div>
+<div class="gal"><img class="pc" data-at="6" src="/images/two-languages/sourdough.webp" alt=""><img class="pc" data-at="6" style="transition-delay:.1s" src="/images/two-languages/coffee-cup.webp" alt=""><img class="pc" data-at="6" style="transition-delay:.2s" src="/images/two-languages/croissant.webp" alt=""></div>
 <div class="wa pc" data-at="7"><span class="t" lang="en">Order on WhatsApp</span><span class="t" lang="es">Pedir por WhatsApp</span></div>
 <div class="info pc" data-at="8"><span><span class="t" lang="en">Sourdough, croissants, coffee</span><span class="t" lang="es">Masa madre, cruasanes, café</span></span><span><span class="t" lang="en">Open 7 AM to 7 PM</span><span class="t" lang="es">Abierto de 7:00 a 19:00</span></span><span><span class="t" lang="en">Corner of the main square</span><span class="t" lang="es">Esquina de la plaza central</span></span></div></div></div>
 </div></div>
@@ -195,6 +202,9 @@ footer{position:absolute!important;left:var(--g);right:var(--g);bottom:24px;disp
 <li><i class="a"></i><b><span class="t" lang="en">You send your photos</span><span class="t" lang="es">Envías tus fotos</span></b><p><span class="t" lang="en">And your details. We start.</span><span class="t" lang="es">Y tus datos. Empezamos.</span><em>$225</em></p></li>
 <li><i class="a"></i><b><span class="t" lang="en">You see the first version</span><span class="t" lang="es">Ves la primera versión</span></b><p><span class="t" lang="en">10 working days after we have everything.</span><span class="t" lang="es">10 días hábiles después de tener todo.</span></p></li>
 <li><i class="a"></i><b><span class="t" lang="en">You approve it</span><span class="t" lang="es">La apruebas</span></b><p><span class="t" lang="en">It goes live.</span><span class="t" lang="es">Se publica.</span><em>$225</em></p></li></ol></section>
+
+<section class="work" id="work"><div class="f"><img src="/images/two-languages/tasting.webp" srcset="/images/two-languages/tasting-800.webp 800w,/images/two-languages/tasting.webp 1440w" sizes="100vw" alt="Tasting Ecuador website, seen from above: a market vendor with a hat among vegetables" width="1440" height="740"><h2>Tasting Ecuador</h2></div></section>
+<div class="about"><p><span class="t" lang="en">A chef's business in Cuenca. We built the website, in English and Spanish, and the system behind it.</span><span class="t" lang="es">El negocio de una chef en Cuenca. Hicimos la página, en inglés y español, y el sistema que la mueve.</span></p><a class="btn inv t" lang="en" href="https://tasting-ecuador.com/en" target="_blank" rel="noopener">Visit the site</a><a class="btn inv t" lang="es" href="https://tasting-ecuador.com/" target="_blank" rel="noopener">Visita la página</a></div>
 
 <section class="p faq" id="faq"><h2><span class="t" lang="en">Good questions</span><span class="t" lang="es">Buenas preguntas</span></h2>
 <details open><summary><span class="t" lang="en">Will I be first on Google?</span><span class="t" lang="es">¿Saldré primero en Google?</span></summary><p><span class="t" lang="en">Nobody can promise that. We build the page so Google and AI assistants can read it properly.</span><span class="t" lang="es">Nadie puede prometer eso. Hacemos la página para que Google y los asistentes de IA la lean bien.</span></p></details>
@@ -233,7 +243,7 @@ const curtain=f=>{const n=W<700?9:18;let p="";for(let i=0;i<n;i++){const h=100-c
 const mo=$("#mo"),calc=$("#calc"),tot=$("#tot");const sum=()=>{const m=+mo.value,t=450+25*m;mo.style.setProperty("--v",m/24*100+"%");calc.textContent=lang==="es"?`$450 + ${m} ${m===1?"mes":"meses"} × $25 =`:`$450 + ${m} ${m===1?"month":"months"} × $25 =`;tot.textContent="$"+t.toLocaleString("en-US");mo.setAttribute("aria-valuetext",calc.textContent+" "+tot.textContent)};mo.addEventListener("input",sum);
 const fg=$("#fig");let counted=calm;const count=()=>{if(counted)return;counted=true;const t0=performance.now(),f=()=>{const k=cl((performance.now()-t0)/1100,0,1);fg.textContent="$"+Math.round(450*(1-(1-k)**4));if(k<1)requestAnimationFrame(f)};f()};
 // how, work, end
-const lis=$$("#how li"),ec=$("#end canvas"),go=$("#go"),ap=$("#ap");let ex,ew,eh,dst=[];
+const lis=$$("#how li"),wk=$("#work"),wi=$("#work img"),wh=$("#work h2"),ec=$("#end canvas"),go=$("#go"),ap=$("#ap"),wl=$(".about .btn");let ex,ew,eh,dst=[];
 const seed=()=>{dst=Array.from({length:W<700?46:120},(_,i)=>({x:hash(i,1,1)*ew,y:hash(i,2,1)*eh,a:hash(i,3,1)*6.3,s:hash(i,4,1)<.2?14:8,v:.25+hash(i,5,1)*.6}))};
 const drawEnd=()=>{ex.clearRect(0,0,ew,eh);const r=ec.getBoundingClientRect(),X=mx*W-r.left,Y=my*H-r.top;dst.forEach((d,i)=>{if(!calm){if(hash(i,Math.floor(now/900),7)<.02)d.a=Math.round(hash(i,now,3)*4)*Math.PI/2;d.x=(d.x+Math.cos(d.a)*d.v+ew)%ew;d.y=(d.y+Math.sin(d.a)*d.v+eh)%eh;const q=Math.hypot(d.x-X,d.y-Y);if(q<130){d.x+=(d.x-X)/q*3;d.y+=(d.y-Y)/q*3}}ex.fillStyle=d.s>8?"#ffffff66":"#ffffff33";ex.fillRect(Math.round(d.x/4)*4,Math.round(d.y/4)*4,d.s,d.s)})};
 // customer
@@ -248,6 +258,7 @@ if(step===10){const q=box($$(".ok")[prog>.4?1:0]);return[q.left+q.height*.28,q.t
 return[...at(di[step]),14]}
 const pr=box($("#price"));if(pr.top<m&&pr.bottom>m){const f=box(fg);if(f.top>-50&&f.bottom>0&&box(ap).top>H*.96)return[f.right-f.width*.0+14,f.bottom-10,W<700?18:30];return[...at(ap),22]}
 const hw=box($("#how"));if(hw.top<m&&hw.bottom>m){let b=lis[0],bd=9e9;lis.forEach(l=>{const q=box(l),d=Math.abs(q.top+q.height/2-m);if(d<bd){bd=d;b=l}});lis.forEach(l=>l.classList.toggle("on",l===b));return[...at($(".a",b)),20]}
+const w=box(wk);if(w.top<m&&w.bottom>m){const q=box(wh);return[Math.min(q.right+W*.02,W-24),q.bottom-W*.022,W<700?16:28]}
 const e=box($("#end"));if(e.top<m){const b=box(go);return[b.right-(W<=820?26:0),b.top,26]}
 const o=$$("#faq summary").find(e=>{const q=box(e);return q.top>H*.25&&q.top<H*.8});if(o){const q=box(o),f=parseFloat(getComputedStyle(o).fontSize)*.42;return[q.right-f/2,q.top+q.height/2,f+5]}return[document.documentElement.clientWidth-14,m,14]};
 // language
@@ -266,6 +277,7 @@ const s=st.getBoundingClientRect();if(s.top<H&&s.bottom>0){const q=cl(-s.top/(s.
 if(i>=4){const fl=i===4?f>.42:lang==="es";nw.classList.toggle("fl",fl);$("#tag").textContent=fl?"ES":"EN"}
 if(!calm){tx+=((mx-.5)*22-tx)*.08;ty+=((my-.5)*-14-ty)*.08;dev.style.transform=`perspective(1200px) rotateY(${tx+(f-.5)*7}deg) rotateX(${ty}deg)`}}
 if(fg.getBoundingClientRect().top<H*.85)count();
+const w=wk.getBoundingClientRect();if(w.top<H&&w.bottom>0){const k=calm?1:cl(-w.top/(w.height-H)*1.25+.12,0,1),z=(1-k)**2;wi.style.clipPath=`inset(${z*30}% ${z*34}%)`;wi.style.transform=`scale(${1+z*.35})`;wh.style.transform=`translateX(${(1-k)*18}vw)`}
 const e=ec.getBoundingClientRect();if(e.top<H&&e.bottom>0)drawEnd();
 const[a,b,z]=where();if(calm){P.x=a;P.y=b;P.s=z}else{P.vx=(P.vx+(a-P.x)*.13)*.68;P.vy=(P.vy+(b-P.y)*.13)*.68;P.x+=P.vx;P.y+=P.vy;P.s+=(z-P.s)*.15}
 const v=Math.min(Math.hypot(P.vx,P.vy)/60,1.2),an=Math.atan2(P.vy,P.vx);px.style.transform=`translate(${P.x}px,${P.y}px)`+(v>.03?` rotate(${an}rad) scale(${P.s/20*(1+v)},${P.s/20/(1+v*.5)})`:` scale(${P.s/20})`);
